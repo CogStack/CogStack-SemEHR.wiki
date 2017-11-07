@@ -1,4 +1,3 @@
-## API calls to SemEHR index
 ### Types of documents
 SemEHR contains four types of documents as follows.
 - patient: patients;
@@ -6,5 +5,43 @@ SemEHR contains four types of documents as follows.
 - eprdoc: clinical notes;
 - medprofile: structured medical profiles.
 
-### Patient
-properties including anns (annotations), articles (clinical notes of the patient) and id (patient id).
+## Patient 
+### API call 
+URL Prefix `http://IP_ADDR:PORT/INDEX/patient/`
+1. Query patients (`/_search/`)
+   
+   RESTful Examples:
+   * query patients by keyword `hepatitis`: `/_search/?q=hepatitis`
+   * query patients by UMLS concept - CUI `C0019158` (hepatitis): `/_search/?q=C0019158`
+   * query patients by contextualised concept - EB07A6EF908CFC11B1B003E1B1CFA6C6 (CUI:C0019158, negation:Affirmed, temporality:Recent, experiencer:Patient):  `/_search/?q=EB07A6EF908CFC11B1B003E1B1CFA6C6`
+
+   Python examples:
+   * query patients by keyword `hepatitis`
+```python
+from elasticsearch import Elasticsearch
+
+es_host = 'http://IP_ADDR:PORT/'
+index_name = 'INDEX'
+doc_type = 'patient'
+query = 'hepatitis'
+es = Elasticsearch([es_host])
+results = es.search(index=index_name, doc_type=doc_type, body={'query': {'term': {'_all': query}}, 'size': 1})
+print results
+```
+
+2. Get patient data by id (`/id`)
+
+### data structure
+Patient's properties including anns (annotations), articles (clinical notes of the patient) and id (patient id).
+* anns (indexed; stored; list of JSON object) all annotations identified in all the patient's clinical notes
+  * CUI (type: keyword) the UMLS concept ID of the annotation;
+  * appearances (type: list of JSON object) where the annotation appears;
+    * date (type: date, in ticks) the date of the containing document;
+    * eprid (type: keyword) the containing document id;
+    * offset_end (type: long) the end offset of the original string in the containing document;
+    * offset_start (type: long) the start offset of the original string in the containing document;
+  * contexted_concept (type: keyword) the id of the contextualised concept (MD5 code of the string CUI_VoNEGATION_VoEXPERIENCER_VoTEMPORALITY).
+ * articles (indexed; not stored; type: list of JSON object) all clinical notes of the patient
+   * eprid (type: keyword) the id of the clinical note
+   * fulltext (type: text) the full text of the clinical note
+ * id (indexed; stored; type: keyword) the patient id
