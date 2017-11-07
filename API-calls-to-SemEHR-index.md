@@ -16,7 +16,8 @@ URL Prefix `http://IP_ADDR:PORT/INDEX/patient/`
    * query patients by contextualised concept - EB07A6EF908CFC11B1B003E1B1CFA6C6 (CUI:C0019158, negation:Affirmed, temporality:Recent, experiencer:Patient):  `/_search/?q=EB07A6EF908CFC11B1B003E1B1CFA6C6`
 
    Python examples:
-   * query patients by keyword `hepatitis`
+   
+query patients by keyword `hepatitis`
 ```python
 from elasticsearch import Elasticsearch
 
@@ -29,7 +30,37 @@ results = es.search(index=index_name, doc_type=doc_type, body={'query': {'term':
 print results
 ```
 
+query patients by contextualised concept - EB07A6EF908CFC11B1B003E1B1CFA6C6 
+```python
+from elasticsearch import Elasticsearch
+
+es_host = 'http://IP_ADDR:PORT/'
+index_name = 'INDEX'
+doc_type = 'patient'
+query = 'hepatitis'
+es = Elasticsearch([es_host])
+results = es.search(index=index_name, doc_type=doc_type, body={'query': {'term': {'anns.contexted_concept': 'EB07A6EF908CFC11B1B003E1B1CFA6C6'}}, 'size': 1})
+print results
+```
+
 2. Get patient data by id (`/id`)
+   
+   RESTful Example:
+   * get patient by id - 99836 `/99836/`
+
+   Python Example:
+```python
+from elasticsearch import Elasticsearch
+
+es_host = 'http://IP_ADDR:PORT/'
+index_name = 'INDEX'
+doc_type = 'patient'
+query = 'hepatitis'
+patient_id = '99836'
+es = Elasticsearch([es_host])
+result = es.get(index_name, patient_id, doc_type=doc_type)
+print result
+```
 
 ### data structure
 Patient's properties including anns (annotations), articles (clinical notes of the patient) and id (patient id).
