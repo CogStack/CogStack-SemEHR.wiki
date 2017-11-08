@@ -89,7 +89,7 @@ URL Prefix `http://IP_ADDR:PORT/INDEX/ctx_concept/`
 
    Python examples:
    
-query patients by keyword `hepatitis`
+query ctx_concept by keyword `hepatitis`
 ```python
 from elasticsearch import Elasticsearch
 
@@ -102,7 +102,7 @@ results = es.search(index=index_name, doc_type=doc_type, body={'query': {'term':
 print results
 ```
 
-query patients by contextualised concept - hepatitis, negation:Affirmed, temporality:Recent, experiencer:Patient 
+query ctx_concept by contextualised concept - hepatitis, negation:Affirmed, temporality:Recent, experiencer:Patient 
 ```python
 from elasticsearch import Elasticsearch
 
