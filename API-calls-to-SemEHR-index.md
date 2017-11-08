@@ -139,4 +139,11 @@ print results
    * get patient by id - D118B8A0CE2CDDF84E67E124380C0E88 `/D118B8A0CE2CDDF84E67E124380C0E88/`
 
 ### data structure
-
+ctx_concept has properties as follows.
+* STY (indexed; stored; keyword) - the semantic type of the concept
+* CUI (indexed; stored; keyword) - the UMLS CUI of the concept
+* experiencer (indexed; stored; keyword) - the experiencer contextual info of the concept (Patient or others)
+* negation (indexed; stored; keyword) - the negation contextual info (Affirmed or Negated)
+* prefLabel (indexed; stored; text) - the preferred label of the concept
+* temporality (indexed; stored; keyword) - the temporality contextual info (Recent, History or Hypothetical)
+* vocabularies (indexed; stored; text) - the vocabularies that contains the concept
