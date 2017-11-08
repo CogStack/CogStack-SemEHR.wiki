@@ -76,3 +76,67 @@ Patient's properties including anns (annotations), articles (clinical notes of t
    * eprid (type: keyword) the id of the clinical note
    * fulltext (type: text) the full text of the clinical note
  * id (indexed; stored; type: keyword) the patient id
+
+
+## ctx_concept 
+### API call 
+URL Prefix `http://IP_ADDR:PORT/INDEX/ctx_concept/`
+1. Query contextualised concepts (`/_search/`)
+   
+   RESTful Examples:
+   * query patients by keyword `hepatitis`: `/_search/?q=hepatitis`
+   * query patients by UMLS concept - CUI `C0019158` (hepatitis): `/_search/?q=C0019158`
+
+   Python examples:
+   
+query patients by keyword `hepatitis`
+```python
+from elasticsearch import Elasticsearch
+
+es_host = 'http://IP_ADDR:PORT/'
+index_name = 'INDEX'
+doc_type = 'ctx_concept'
+query = 'hepatitis'
+es = Elasticsearch([es_host])
+results = es.search(index=index_name, doc_type=doc_type, body={'query': {'term': {'_all': query}}, 'size': 1})
+print results
+```
+
+query patients by contextualised concept - hepatitis, negation:Affirmed, temporality:Recent, experiencer:Patient 
+```python
+from elasticsearch import Elasticsearch
+
+es_host = 'http://IP_ADDR:PORT/'
+index_name = 'INDEX'
+doc_type = 'patient'
+query = 'hepatitis'
+es = Elasticsearch([es_host])
+results = es.search(index=index_name, doc_type=doc_type, body={'query':
+                                                                   {
+                                                                       'bool': {'must': [
+                                                                           {
+                                                                               'term': {'prefLabel': query}
+                                                                           },
+                                                                           {
+                                                                               'term': {'temporality': 'Recent'}
+                                                                           },
+                                                                           {
+                                                                               'term': {'negation': 'Affirmed'}
+                                                                           },
+                                                                           {
+                                                                               'term': {'experiencer': 'Patient'}
+                                                                           }
+                                                                       ]
+                                                                       }
+                                                                   },
+                                                               'size': 1})
+print results
+```
+
+2. Get contextualised concept by id (`/id`)
+   
+   RESTful Example:
+   * get patient by id - D118B8A0CE2CDDF84E67E124380C0E88 `/D118B8A0CE2CDDF84E67E124380C0E88/`
+
+### data structure
+
