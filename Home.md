@@ -14,3 +14,6 @@ To do the process, the easiest way is to
 
 ## Useful Links
 * [sql server connection setup on linux](https://tryolabs.com/blog/2012/06/25/connecting-sql-server-database-python-under-ubuntu/)
+
+## troubleshooting
+* when you see no concepts indexed for patients, please double check the index mapping to make sure the mappings are correct as defined in the script.
