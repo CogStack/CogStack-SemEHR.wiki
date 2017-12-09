@@ -1,1 +1,2 @@
 ## ES 6 does no support multiple document types in one index
+- to make SemEHR work on ES 6.0 or later, index mapping and UI side configurations need to be changed accordingly - to use multiple indices. Sample settings for these changes will be updated in the repo.
