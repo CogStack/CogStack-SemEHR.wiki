@@ -34,9 +34,18 @@ To do the process, the easiest way is to
    - "input_source" - where to read documents from. possible values include "sql" and "elasticsearch". Essentially, the system will use different input handlers for running bio-yodie. sql - read from database; elasticsearch - read from a elasticsearch server specified in the semehr section of this configuration
    - "input_dbconn_setting_file" - (optional) input document database configuration, only needed when input_source is sql. check [this](https://github.com/CogStack/SemEHR/blob/master/index_settings/sample_dbcnn.json) example.
 
-* new_docs - (optional) where to read new document IDs from, only needed if document IDs are read from database
-   - "sql_query" - the SQL query to read document IDs, e.g., "select docid from ...",
+* new_docs - where to read new document IDs from, only needed if document IDs are read from database
+   - "sql_query" - the SQL query to read document IDs, e.g., "select docid from ..."; the sql query can be a template with two placeholders of "{start_time_point}" and "{end_time_point}", which will be replaced with information stored in SemEHR's progress log - using last successful job time to replace `{start_time_point}` and current time for `{end_time_point}`. 
    - "dbconn_setting_file" - database connection settings for reading document IDs, e.g. "dbconn.json", check [this](https://github.com/CogStack/SemEHR/blob/master/index_settings/sample_dbcnn.json) example.
+
+* job - todo list for a SemEHR process, for the first three items, each accepts `yes` or `no`, `yes` means do respective task.
+    - "copy_docs" - copy elasticsearch documents from one index to another. designed for KCH use cases where full text documents have already indexed in CogStack.
+    - "yodie" - run bio-yodie pipeline on documents; meta-map will be supported soon.
+    - "semehr-concept" - do SemEHR concept indexing
+    - "semehr-patients" - do SemEHR patient centric indexing
+    - "job_id" - the unique job name
+    - "job_status_file_path" - path to the folder where job progress log file is to be stored
+  }
 
 ## Useful Links
 * [sql server connection setup on linux](https://tryolabs.com/blog/2012/06/25/connecting-sql-server-database-python-under-ubuntu/)
