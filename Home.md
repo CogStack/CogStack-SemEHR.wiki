@@ -12,6 +12,28 @@ To do the process, the easiest way is to
 3. edit the process configuration file using [this template](https://github.com/CogStack/SemEHR/blob/master/index_settings/semehr_process_settings.json).
 4. run the script `python semehr_processor.py PATH_TO_YOUR_CONFIGURATION`
 
+## semehr_process_settings.json explained
+* env - system variables for running SemEHR
+  - java_home - path to JRE 
+  - gcp_home - path to GCP (Gate Cloud Processing toolkit)
+  - gate_home - path to Gate
+  - yodie_path - path to bio-yodie
+  - ukb_home - path to UKB (used by bio-yodie to do PageRank computation for disambiguation)
+* yodie - settings for running bio-yodie NLP pipeline on documents
+  - "os" - the type of Operating System; possible values: win, linux
+  - "gcp_run_path" - bio-yodie working folder 
+  - "input_doc_file_path" - (optional) path to a folder containing a text document that lists all document ids to be processed
+   - "thread_num" - number of concurrent threads to run bio-yodie
+   - "memory" - max memory to run bio-yodie, e.g., 30g or 600m
+   - "config_xml_path" - the full path to store bio-yodie configuration file (the file will be automatically generated)
+   - "output_file_path" - (optional) path to the folder where JSON dumps of bio-yodie will be saved to
+   - "output_destination" - output type of bio-yodie including 'sql', 'json'. sql - to be saved to a database server; json - to be saved as dumps of annotation files in JSON format.
+   - "output_dbconn_setting_file"  - path to a json database configuration for saving annotations to; check [this](https://github.com/CogStack/SemEHR/blob/master/index_settings/sample_dbcnn.json) example.
+   - "output_table" - the table name to save annotations to if using sql output, e.g., [kconnect_annotations];
+   - "output_concept_filter_file" - path to a text document containing concept IDs that should be saved; all other concepts will be discarded. The format is each line a UMLS CUI
+    "input_source" - where to read documents from. possible values include "sql" and "elasticsearch". Essentially, the system will use different input handlers for running bio-yodie. sql - read from database; elasticsearch - read from a elasticsearch server specified in the semehr section of this configuration
+
+
 ## Useful Links
 * [sql server connection setup on linux](https://tryolabs.com/blog/2012/06/25/connecting-sql-server-database-python-under-ubuntu/)
 
