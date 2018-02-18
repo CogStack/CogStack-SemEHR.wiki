@@ -34,6 +34,10 @@ To do the process, the easiest way is to
    - "input_source" - where to read documents from. possible values include "sql" and "elasticsearch". Essentially, the system will use different input handlers for running bio-yodie. sql - read from database; elasticsearch - read from a elasticsearch server specified in the semehr section of this configuration
    - "input_dbconn_setting_file" - (optional) input document database configuration, only needed when input_source is sql. check [this](https://github.com/CogStack/SemEHR/blob/master/index_settings/sample_dbcnn.json) example.
 
+* new_docs - (optional) where to read new document IDs from, only needed if document IDs are read from database
+   - "sql_query" - the SQL query to read document IDs, e.g., "select docid from ...",
+   - "dbconn_setting_file" - database connection settings for reading document IDs, e.g. "dbconn.json", check [this](https://github.com/CogStack/SemEHR/blob/master/index_settings/sample_dbcnn.json) example.
+
 ## Useful Links
 * [sql server connection setup on linux](https://tryolabs.com/blog/2012/06/25/connecting-sql-server-database-python-under-ubuntu/)
 
