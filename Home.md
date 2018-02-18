@@ -30,9 +30,9 @@ To do the process, the easiest way is to
    - "output_destination" - output type of bio-yodie including 'sql', 'json'. sql - to be saved to a database server; json - to be saved as dumps of annotation files in JSON format.
    - "output_dbconn_setting_file"  - path to a json database configuration for saving annotations to; check [this](https://github.com/CogStack/SemEHR/blob/master/index_settings/sample_dbcnn.json) example.
    - "output_table" - the table name to save annotations to if using sql output, e.g., [kconnect_annotations];
-   - "output_concept_filter_file" - path to a text document containing concept IDs that should be saved; all other concepts will be discarded. The format is each line a UMLS CUI
-    "input_source" - where to read documents from. possible values include "sql" and "elasticsearch". Essentially, the system will use different input handlers for running bio-yodie. sql - read from database; elasticsearch - read from a elasticsearch server specified in the semehr section of this configuration
-
+   - "output_concept_filter_file" - (optional) path to a text document containing concept IDs that should be saved; all other concepts will be discarded. The format is each line a UMLS CUI
+   - "input_source" - where to read documents from. possible values include "sql" and "elasticsearch". Essentially, the system will use different input handlers for running bio-yodie. sql - read from database; elasticsearch - read from a elasticsearch server specified in the semehr section of this configuration
+   - "input_dbconn_setting_file" - (optional) input document database configuration, only needed when input_source is sql. check [this](https://github.com/CogStack/SemEHR/blob/master/index_settings/sample_dbcnn.json) example.
 
 ## Useful Links
 * [sql server connection setup on linux](https://tryolabs.com/blog/2012/06/25/connecting-sql-server-database-python-under-ubuntu/)
