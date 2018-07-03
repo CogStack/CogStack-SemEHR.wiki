@@ -7,7 +7,7 @@ A typical SemEHR process contains the following steps:
 * do patient centric indexing to integrate all patient docs and annotations
 
 To do the process, the easiest way is to 
-1. (only do this ONCE) initialise SemEHR index using [the mapping file (for ES version <6.0)](https://github.com/CogStack/SemEHR/blob/master/index_settings/semehr_elasticsearch_mapping.txt) or mappings: [patient index mapping](https://github.com/CogStack/CogStack-SemEHR/blob/master/index_settings/semehr_es6_patient_mappings.txt) and [contextualised concept mapping](https://github.com/CogStack/CogStack-SemEHR/blob/master/index_settings/semehr_es6_concept_mapping.txt).
+1. (only do this ONCE) initialise SemEHR index using [the mapping file (for ES version <6.0)](https://github.com/CogStack/SemEHR/blob/master/index_settings/semehr_elasticsearch_mapping.txt) or mappings (ES version > 6.0): [patient index mapping](https://github.com/CogStack/CogStack-SemEHR/blob/master/index_settings/semehr_es6_patient_mappings.txt) and [contextualised concept mapping](https://github.com/CogStack/CogStack-SemEHR/blob/master/index_settings/semehr_es6_concept_mapping.txt).
 2. setup the database view from which SemEHR will pull documents from.
 3. edit the process configuration file using [this template](https://github.com/CogStack/SemEHR/blob/master/index_settings/semehr_process_settings.json).
 4. run the script `python semehr_processor.py PATH_TO_YOUR_CONFIGURATION`
