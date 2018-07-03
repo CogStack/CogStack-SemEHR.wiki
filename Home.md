@@ -1,10 +1,10 @@
 Welcome to the SemEHR wiki!
 ## Run SemEHR pipeline
 A typical SemEHR process contains the following steps: 
-* query a database to get the documents for processing
-* NLP processing (e.g., using bio-yodie to annotate umls concepts)
-* index contextualised concepts into an elaticsearch instance
-* do patient centric indexing to integrate all patient docs and annotations
+1. query a database or read from elastichsearch instance to get the documents for processing
+2. NLP processing (currently using bio-yodie to annotate UMLS concepts)
+3. index contextualised concepts into an elaticsearch instance
+4. do patient centric indexing to integrate all patient docs and annotations
 
 To do the process, the easiest way is to 
 1. (only do this ONCE) initialise SemEHR index using [the mapping file (for ES version <6.0)](https://github.com/CogStack/SemEHR/blob/master/index_settings/semehr_elasticsearch_mapping.txt) or mappings (ES version > 6.0): [patient index mapping](https://github.com/CogStack/CogStack-SemEHR/blob/master/index_settings/semehr_es6_patient_mappings.txt) and [contextualised concept mapping](https://github.com/CogStack/CogStack-SemEHR/blob/master/index_settings/semehr_es6_concept_mapping.txt).
