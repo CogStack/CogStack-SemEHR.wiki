@@ -1,4 +1,5 @@
 ## required python libraries
+- prerequisite: python-dev 
 - essential: `json, pyodbc, pyquery, requests, lxml, pyquery, joblib, hashlib, urllib3, Queue, codecs`
 - elasticsearch store: `elasticsearch`
 - database: `pyodbc, MySQLdb`
